@@ -14,6 +14,7 @@ import './App.css';
 import { auth, db } from './firebase';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, setDoc, getDoc, collection, onSnapshot, addDoc } from 'firebase/firestore';
+import MobileBottomNav from './components/MobileBottomNav';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -439,6 +440,20 @@ function App() {
         onOpenDelivery={() => setIsDeliveryModalOpen(true)}
         onOpenReturn={() => setIsReturnModalOpen(true)}
         onOpenContact={() => setIsContactModalOpen(true)}
+        />
+
+        <MobileBottomNav
+          currentPage={currentPage}
+          changePage={(page) => {
+            setCurrentPage(page);
+            if (page === 'catalog') setGlobalGender('');
+            setGlobalNewOnly(false);
+          }}
+          openCart={() => setIsCartOpen(true)}
+          openAuth={() => setIsAuthOpen(true)}
+          user={currentUser}
+          cartCount={cart.length}
+          favCount={favorites.length}
         />
 
         <CartModal 
